@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secret Surprise ❤️</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    text-align: center;
+    background: linear-gradient(135deg, #ffd6e0, #e0c3fc, #c2e9fb);
+    overflow: hidden;
+}
+
+/* PAGES */
+.page {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+/* BOX */
+.box {
+    background: rgba(255,255,255,0.2);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+/* BUTTON */
+button {
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(45deg, #ff758c, #ff7eb3);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* 🔥 NEW ATTRACTIVE HEADING */
+h1 {
+    font-size: 55px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #ff0000, #ff7eb3, #a18cd1, #00c9ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff7eb3; }
+    to { text-shadow: 0 0 25px #a18cd1, 0 0 35px #ff758c; }
+}
+
+/* TEXT */
+.typing {
+    font-size: 26px;
+    max-width: 95%;
+    margin: 5px auto 15px;
+    border-right: 2px solid #555;
+    white-space: pre-line;
+    overflow: hidden;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* SLIDER */
+.slider {
+    height: 420px;
+    width: 90%;
+    margin: 10px auto;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.slides {
+    display: flex;
+    flex-direction: column;
+    animation: scrollUp 25s linear infinite;
+}
+
+.slide {
+    position: relative;
+    height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide .bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(15px) brightness(0.7);
+    transform: scale(1.2);
+}
+
+.slide .main {
+    position: relative;
+    height: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: 0.5s;
+}
+
+.slide .main:hover {
+    transform: scale(1.05);
+}
+
+@keyframes scrollUp {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <div class="box">
+        <h2>Select Secret Date 🎂</h2>
+        <input type="date" id="dateInput">
+        <br><br>
+        <button onclick="checkDate()">Unlock ❤️</button>
+        <p id="error" style="color:red;"></p>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <button onclick="goToMain()">Tap for Surprise 🎁</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1> HAPPY BIRTHDAY PRAVEEN </h1>
+
+    <div class="typing" id="text"></div>
+
+    <div class="slider">
+        <div class="slides">
+
+            <div class="slide">
+                <img src="photo1.jpg" class="bg">
+                <img src="photo1.jpg" class="main">
+            </div>
+
+            <div class="slide">
+                <img src="photo2.jpg" class="bg">
+                <img src="photo2.jpg" class="main">
+            </div>
+
+            <div class="slide">
+                <img src="photo3.jpg" class="bg">
+                <img src="photo3.jpg" class="main">
+            </div>
+
+            <!-- duplicate -->
+            <div class="slide">
+                <img src="photo1.jpg" class="bg">
+                <img src="photo1.jpg" class="main">
+            </div>
+
+            <div class="slide">
+                <img src="photo2.jpg" class="bg">
+                <img src="photo2.jpg" class="main">
+            </div>
+
+            <div class="slide">
+                <img src="photo3.jpg" class="bg">
+                <img src="photo3.jpg" class="main">
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+
+/* PASSWORD DATE */
+const correctDate = "2003-03-19";
+
+/* NEW MESSAGE */
+const message = `Happy Birthday 🎂🔥
+Aaj ka din sirf tera hai, full enjoy kar 😎
+Tu jaisa hai waisa hi perfect hai, bas aise hi aage badhta reh 💪✨
+Zindagi me jo chahe wo hasil kar, kyunki tu us level ka hai 💥🖤`;
+
+let i = 0;
+
+function checkDate() {
+    let input = document.getElementById("dateInput").value;
+
+    if (input === correctDate) {
+        showPage("page2");
+    } else {
+        document.getElementById("error").innerText = "Wrong date 😢";
+    }
+}
+
+function goToMain() {
+    showPage("page3");
+
+    document.getElementById("text").innerHTML = "";
+    i = 0;
+
+    document.getElementById("music").play().catch(()=>{});
+    typeWriter();
+
+    setInterval(confetti, 150);
+    createPlanet();
+}
+
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+}
+
+function typeWriter() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 80);
+    }
+}
+
+/* CONFETTI */
+function confetti() {
+    const emojis = ["🎉","✨","😘","🫣","🤩","🥳","👻","🤡","🌟","💫","⭐","💥","🔥","🖤","🌹"];
+
+    for (let j = 0; j < 3; j++) {
+        let el = document.createElement("div");
+        el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+        el.style.position = "fixed";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.top = "-10px";
+        el.style.fontSize = (20 + Math.random()*15) + "px";
+
+        document.body.appendChild(el);
+
+        let duration = Math.random()*3 + 3;
+
+        el.animate([
+            { transform: "translateY(0)" },
+            { transform: "translateY(100vh)" }
+        ], {
+            duration: duration * 1000
+        });
+
+        setTimeout(()=>el.remove(), duration*1000);
+    }
+}
+
+/* PLANET */
+function createPlanet() {
+    let planet = document.createElement("div");
+    planet.innerHTML = "🪐";
+
+    planet.style.position = "fixed";
+    planet.style.fontSize = "40px";
+    planet.style.left = "0px";
+    planet.style.top = "50%";
+    planet.style.zIndex = "9999";
+
+    document.body.appendChild(planet);
+
+    let x = 0;
+    let y = window.innerHeight / 2;
+    let angle = 0;
+
+    function animate() {
+        x += 2;
+        angle += 0.05;
+
+        y = window.innerHeight/2 + Math.sin(angle) * 200;
+
+        planet.style.left = x + "px";
+        planet.style.top = y + "px";
+
+        if (x > window.innerWidth) {
+            x = -50;
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+}
+
+</script>
+
+</body>
+</html>
